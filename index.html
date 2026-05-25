@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPath - Ultimate Interactive Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #EBF0F5;
+        }
+        .main-showcase-card {
+            background: #FFFFFF;
+            border-radius: 32px;
+            box-shadow: 0 50px 100px -20px rgba(24, 38, 70, 0.07), 0 20px 40px -15px rgba(24, 38, 70, 0.03);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .bg-layer-left {
+            transform: perspective(1000px) rotateY(12deg) rotateX(2deg) rotateZ(-1deg) scale(0.92);
+            opacity: 0.85;
+        }
+        .bg-layer-right {
+            transform: perspective(1000px) rotateY(-12deg) rotateX(2deg) rotateZ(1deg) scale(0.92);
+            opacity: 0.85;
+        }
+        .star-badge {
+            position: absolute;
+            bottom: 0px;
+            right: 0px;
+            background: #FFFFFF;
+            border-radius: 50%;
+            padding: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-active {
+            opacity: 1 !important;
+            pointer-events: auto !important;
+        }
+        .modal-content-scale {
+            transform: scale(0.95);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .modal-active .modal-content-scale {
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-900 min-h-screen relative flex items-center justify-center p-4 xl:p-12 overflow-x-hidden bg-gradient-to-br from-[#E1E7EC] via-[#EBF0F5] to-[#F1F5F9]">
+
+    <div class="absolute top-[10%] left-[15%] w-[500px] h-[500px] bg-sky-200/30 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-[10%] right-[15%] w-[500px] h-[500px] bg-purple-200/25 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <div class="w-full max-w-[1550px] relative flex items-center justify-center py-8">
+        
+        <div class="absolute left-[-180px] top-[10%] w-[600px] h-[820px] bg-white rounded-[32px] border border-gray-200/50 shadow-lg bg-layer-left hidden 2xl:flex flex-col p-8 pointer-events-none z-0">
+            <div class="flex items-center gap-3 border-b pb-4 mb-6">
+                <div class="w-6 h-6 bg-black rounded"></div>
+                <div class="w-24 h-4 bg-gray-200 rounded"></div>
+            </div>
+            <div class="w-2/3 h-8 bg-gray-100 rounded mb-4"></div>
+            <div class="w-full h-40 bg-gray-50 rounded-xl border border-dashed border-gray-200"></div>
+        </div>
+
+        <div class="absolute right-[-180px] top-[10%] w-[600px] h-[820px] bg-white rounded-[32px] border border-gray-200/50 shadow-lg bg-layer-right hidden 2xl:flex flex-col p-8 pointer-events-none z-0">
+            <div class="flex justify-between items-center border-b pb-4 mb-6">
+                <div class="w-32 h-4 bg-gray-200 rounded"></div>
+                <div class="w-16 h-6 bg-gray-100 rounded-full"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="h-24 bg-gray-50 rounded-xl"></div>
+                <div class="h-24 bg-gray-50 rounded-xl"></div>
+            </div>
+        </div>
+
+        <main class="w-full max-w-[860px] main-showcase-card relative z-10 flex flex-col overflow-hidden bg-white">
+            
+            <header class="pt-6 pb-5 px-8 bg-white border-b border-gray-100 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 bg-black rounded-lg flex items-center justify-center">
+                        <span class="text-white font-black text-sm tracking-tighter">E</span>
+                    </div>
+                    <span class="font-extrabold text-base tracking-tight text-gray-950">edupath</span>
+                </div>
+                
+                <nav class="hidden md:flex items-center gap-8 text-[12px] font-bold text-gray-500">
+                    <button onclick="openFeatureModal('home')" id="nav-home" class="hover:text-black transition">Home</button>
+                    <button onclick="openFeatureModal('roadmaps_nav')" id="nav-roadmaps" class="text-black border-b-2 border-black pb-0.5">Roadmaps</button>
+                    <button onclick="openFeatureModal('mentors_nav')" id="nav-mentors" class="hover:text-black transition">Mentors</button>
+                    <button onclick="openFeatureModal('blog')" id="nav-blog" class="hover:text-black transition">Blog</button>
+                    <button onclick="openFeatureModal('about')" id="nav-about" class="hover:text-black transition">About</button>
+                </nav>
+
+                <div class="flex items-center gap-4">
+                    <select id="langMenuSwitch" class="bg-gray-50 border border-gray-200 text-[10px] font-bold text-gray-600 rounded-lg px-2 py-1 outline-none cursor-pointer">
+                        <option value="uz">UZB</option>
+                        <option value="ru">RUS</option>
+                        <option value="en">ENG</option>
+                    </select>
+                    <button onclick="openFeatureModal('login')" id="btn-login" class="text-[11px] font-bold text-gray-600 hover:text-black transition">Log In</button>
+                    <button onclick="openFeatureModal('register')" id="btn-free" class="bg-[#1E2937] text-white px-4 py-2 rounded-xl text-[11px] font-bold hover:bg-black transition shadow-sm">
+                        Get Started Free
+                    </button>
+                </div>
+            </header>
+
+            <section class="px-10 pt-16 pb-12 text-center relative bg-gradient-to-b from-white to-[#FAFCFF]">
+                <div class="absolute left-10 top-14 hidden sm:block">
+                    <div class="w-5 h-5 bg-emerald-400 rounded rotate-45 shadow-lg relative z-10"></div>
+                    <div class="absolute w-20 h-[2px] bg-indigo-100 rotate-[35deg] left-3 top-3"></div>
+                    <div class="w-4 h-4 bg-indigo-500 rounded absolute left-16 top-8 shadow-sm"></div>
+                </div>
+                <div class="absolute right-12 top-12 hidden sm:block">
+                    <div class="w-5 h-5 bg-slate-800 rounded shadow-md relative z-10"></div>
+                    <div class="absolute w-16 h-[2px] bg-purple-100 -rotate-[25deg] right-4 top-4"></div>
+                    <div class="w-4 h-4 bg-purple-400 rounded rotate-12 absolute right-14 top-10 shadow-sm"></div>
+                </div>
+
+                <h1 id="lb-title" class="text-3xl md:text-[38px] font-extrabold text-gray-900 tracking-tight leading-[1.2] max-w-xl mx-auto mb-4 relative z-10">
+                    IT Sohasi Aniq Reja Bilan O'rganing
+                </h1>
+                <p id="lb-desc" class="text-gray-500 text-[12px] max-w-lg mx-auto mb-6 leading-relaxed font-medium relative z-10">
+                    Chalg'imasdan, professional mentorlar tomonidan saralangan tekin darsliklar va bosqichma-bosqich yo'l xaritalari.
+                </p>
+
+                <div class="relative inline-block mb-8 z-10">
+                    <button onclick="openFeatureModal('hero_action')" id="lb-btn" class="bg-[#1E2937] text-white px-7 py-3 rounded-xl text-[12px] font-bold shadow-lg shadow-black/5 hover:bg-black transition active:scale-95">
+                        Yo'l Xaritalarini Ko'rish
+                    </button>
+                    <div class="absolute bottom-[-20px] right-[-100px] bg-white border border-gray-100 shadow-xl px-3 py-1.5 rounded-full flex items-center gap-1.5 whitespace-nowrap transform rotate-2">
+                        <span>✨</span>
+                        <span id="lb-badge" class="text-[10px] font-bold text-gray-600">20+ Yangi Yo'l Xaritalari Qo'shildi</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="px-8 pb-12 bg-white">
+                <h2 id="lb-sect" class="text-center font-bold text-[11px] uppercase tracking-widest text-gray-400 mb-6">Popular Learning Paths</h2>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div onclick="openRoadmapModal('frontend')" class="bg-white border border-gray-100 p-4 rounded-2xl flex flex-col justify-between shadow-sm border-t-4 border-t-sky-400 h-44 cursor-pointer hover:scale-[1.03] hover:shadow-md transition-all">
+                        <div>
+                            <div class="w-8 h-8 bg-sky-50 rounded-lg flex items-center justify-center text-sm mb-2.5">💻</div>
+                            <h3 id="lbl-p1-t" class="font-bold text-[12px] text-gray-900 mb-1">Frontend Dasturchi</h3>
+                            <p id="lbl-p1-d" class="text-gray-400 text-[10px] leading-snug">Interaktiv veb-saytlar va foydalanuvchi interfeyslari.</p>
+                        </div>
+                        <div class="pt-2 border-t border-gray-50 flex items-center justify-between">
+                            <span id="lbl-step1" class="text-[9px] text-gray-400 font-medium">5 bosqich</span>
+                            <button class="bg-sky-500 text-white px-3 py-1 rounded-md text-[10px] font-bold" data-key="start-btn">Ko'rish</button>
+                        </div>
+                    </div>
+
+                    <div onclick="openRoadmapModal('backend')" class="bg-white border border-gray-100 p-4 rounded-2xl flex flex-col justify-between shadow-sm border-t-4 border-t-emerald-400 h-44 cursor-pointer hover:scale-[1.03] hover:shadow-md transition-all">
+                        <div>
+                            <div class="w-8 h-8 bg-emerald-50 rounded-lg flex items-center justify-center text-sm mb-2.5">⚙️</div>
+                            <h3 id="lbl-p2-t" class="font-bold text-[12px] text-gray-900 mb-1">Backend Dasturchi</h3>
+                            <p id="lbl-p2-d" class="text-gray-400 text-[10px] leading-snug">Tizimlar arxitekturasi va ma'lumotlar bazasi.</p>
+                        </div>
+                        <div class="pt-2 border-t border-gray-50 flex items-center justify-between">
+                            <span id="lbl-step2" class="text-[9px] text-gray-400 font-medium">5 bosqich</span>
+                            <button class="bg-emerald-500 text-white px-3 py-1 rounded-md text-[10px] font-bold" data-key="start-btn">Ko'rish</button>
+                        </div>
+                    </div>
+
+                    <div onclick="openRoadmapModal('uiux')" class="bg-white border border-gray-100 p-4 rounded-2xl flex flex-col justify-between shadow-sm border-t-4 border-t-purple-400 h-44 cursor-pointer hover:scale-[1.03] hover:shadow-md transition-all">
+                        <div>
+                            <div class="w-8 h-8 bg-purple-50 rounded-lg flex items-center justify-center text-sm mb-2.5">🎨</div>
+                            <h3 id="lbl-p3-t" class="font-bold text-[12px] text-gray-900 mb-1">UI/UX Dizayner</h3>
+                            <p id="lbl-p3-d" class="text-gray-400 text-[10px] leading-snug">Foydalanuvchi tajribasi va vizual dizayn.</p>
+                        </div>
+                        <div class="pt-2 border-t border-gray-50 flex items-center justify-between">
+                            <span id="lbl-step3" class="text-[9px] text-gray-400 font-medium">4 bosqich</span>
+                            <button class="bg-purple-500 text-white px-3 py-1 rounded-md text-[10px] font-bold" data-key="start-btn">Ko'rish</button>
+                        </div>
+                    </div>
+
+                    <div onclick="openRoadmapModal('mobile')" class="bg-white border border-gray-100 p-4 rounded-2xl flex flex-col justify-between shadow-sm border-t-4 border-t-amber-400 h-44 cursor-pointer hover:scale-[1.03] hover:shadow-md transition-all">
+                        <div>
+                            <div class="w-8 h-8 bg-amber-50 rounded-lg flex items-center justify-center text-sm mb-2.5">📱</div>
+                            <h3 id="lbl-p4-t" class="font-bold text-[12px] text-gray-900 mb-1">Mobile Dasturchi</h3>
+                            <p id="lbl-p4-d" class="text-gray-400 text-[10px] leading-snug">iOS va Android ilovalarini yaratish.</p>
+                        </div>
+                        <div class="flex items-center justify-between border-t border-gray-50 pt-2.5">
+                            <span id="lbl-step4" class="text-[9px] text-gray-400 font-medium">4 bosqich</span>
+                            <button class="bg-amber-500 text-white px-3 py-1 rounded-md text-[10px] font-bold" data-key="start-btn">Ko'rish</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="px-8 py-10 border-t border-gray-100 bg-gray-50/40 text-center">
+                <h3 id="lb-mentor" class="font-bold text-[11px] uppercase tracking-widest text-gray-400 mb-8">Mentorlar Bilan Bog'laning</h3>
+                
+                <div class="grid grid-cols-3 sm:grid-cols-6 gap-6 justify-center items-center">
+                    <div onclick="openMentorModal('m1')" class="flex flex-col items-center cursor-pointer group">
+                        <div class="relative w-16 h-16 transform group-hover:scale-105 transition duration-300">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" class="w-full h-full rounded-full object-cover border-2 border-white shadow-md" alt="Mentor">
+                            <div class="star-badge"><span class="text-[10px] text-amber-500">⭐</span></div>
+                        </div>
+                        <span class="text-[11px] font-bold text-gray-700 mt-2.5 group-hover:text-black">Alissa M.</span>
+                    </div>
+                    <div onclick="openMentorModal('m2')" class="flex flex-col items-center cursor-pointer group">
+                        <div class="relative w-16 h-16 transform group-hover:scale-105 transition duration-300">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" class="w-full h-full rounded-full object-cover border-2 border-white shadow-md" alt="Mentor">
+                            <div class="star-badge"><span class="text-[10px] text-amber-500">⭐</span></div>
+                        </div>
+                        <span class="text-[11px] font-bold text-gray-700 mt-2.5 group-hover:text-black">Anvar S.</span>
+                    </div>
+                    <div onclick="openMentorModal('m3')" class="flex flex-col items-center cursor-pointer group">
+                        <div class="relative w-16 h-16 transform group-hover:scale-105 transition duration-300">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" class="w-full h-full rounded-full object-cover border-2 border-white shadow-md" alt="Mentor">
+                            <div class="star-badge"><span class="text-[10px] text-amber-500">⭐</span></div>
+                        </div>
+                        <span class="text-[11px] font-bold text-gray-700 mt-2.5 group-hover:text-black">Riaz S.</span>
+                    </div>
+                    <div onclick="openMentorModal('m4')" class="flex flex-col items-center cursor-pointer group">
+                        <div class="relative w-16 h-16 transform group-hover:scale-105 transition duration-300">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" class="w-full h-full rounded-full object-cover border-2 border-white shadow-md" alt="Mentor">
+                            <div class="star-badge"><span class="text-[10px] text-amber-500">⭐</span></div>
+                        </div>
+                        <span class="text-[11px] font-bold text-gray-700 mt-2.5 group-hover:text-black">Elena K.</span>
+                    </div>
+                    <div onclick="openMentorModal('m5')" class="flex flex-col items-center cursor-pointer group">
+                        <div class="relative w-16 h-16 transform group-hover:scale-105 transition duration-300">
+                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=150&q=80" class="w-full h-full rounded-full object-cover border-2 border-white shadow-md" alt="Mentor">
+                            <div class="star-badge"><span class="text-[10px] text-amber-500">⭐</span></div>
+                        </div>
+                        <span class="text-[11px] font-bold text-gray-700 mt-2.5 group-hover:text-black">Jasur B.</span>
+                    </div>
+                    <div onclick="openMentorModal('m6')" class="flex flex-col items-center cursor-pointer group">
+                        <div class="relative w-16 h-16 transform group-hover:scale-105 transition duration-300">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80" class="w-full h-full rounded-full object-cover border-2 border-white shadow-md" alt="Mentor">
+                            <div class="star-badge"><span class="text-[10px] text-amber-500">⭐</span></div>
+                        </div>
+                        <span class="text-[11px] font-bold text-gray-700 mt-2.5 group-hover:text-black">Malika O.</span>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <div id="roadmapModal" class="fixed inset-0 bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-white w-full max-w-lg rounded-[28px] overflow-hidden shadow-2xl modal-content-scale flex flex-col">
+            <div id="modalHeaderBg" class="px-6 py-5 text-white flex items-center justify-between">
+                <div>
+                    <span id="modalCategoryBadge" class="text-[9px] uppercase tracking-widest bg-white/20 px-2.5 py-1 rounded-full font-bold">ROADMAP</span>
+                    <h4 id="modalTitle" class="text-lg font-extrabold mt-1">Soha</h4>
+                </div>
+                <button onclick="closeModal('roadmapModal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition font-bold text-sm">✕</button>
+            </div>
+            <div class="p-6 space-y-5 overflow-y-auto max-h-[70vh]">
+                <div>
+                    <h5 id="modalQuestionTitle" class="text-[11px] uppercase tracking-wider font-bold text-gray-400 mb-1.5">Bu nima va nimaga kerak?</h5>
+                    <p id="modalDescription" class="text-gray-600 text-[12px] leading-relaxed font-medium"></p>
+                </div>
+                <div>
+                    <h5 id="modalStepsTitle" class="text-[11px] uppercase tracking-wider font-bold text-gray-400 mb-3">O'rganish Bosqichlari</h5>
+                    <div id="modalStepsContainer" class="space-y-3 relative before:absolute before:left-3 before:top-2 before:bottom-2 before:w-[2px] before:bg-gray-100"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="featureModal" class="fixed inset-0 bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-white w-full max-w-md rounded-[28px] p-6 shadow-2xl modal-content-scale text-center">
+            <div id="featureIcon" class="w-14 h-14 rounded-full bg-gray-100 mx-auto flex items-center justify-center text-2xl mb-4">💡</div>
+            <h4 id="featureTitle" class="text-base font-extrabold text-gray-900 mb-2">Tugma vazifasi</h4>
+            <p id="featureDesc" class="text-gray-500 text-[12px] leading-relaxed mb-6 font-medium"></p>
+            <button onclick="closeModal('featureModal')" class="w-full bg-[#1E2937] text-white py-2.5 rounded-xl text-[12px] font-bold hover:bg-black transition">Tushunarli</button>
+        </div>
+    </div>
+
+    <div id="mentorModal" class="fixed inset-0 bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-white w-full max-w-sm rounded-[28px] p-6 shadow-2xl modal-content-scale text-center relative overflow-hidden">
+            <button onclick="closeModal('mentorModal')" class="absolute right-4 top-4 w-7 h-7 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center text-xs font-bold text-gray-500 transition">✕</button>
+            <img id="m-img" src="" class="w-20 h-20 rounded-full object-cover mx-auto border-4 border-gray-50 shadow-md mb-3" alt="Mentor">
+            <h4 id="m-name" class="text-base font-extrabold text-gray-900 mb-0.5">Ism</h4>
+            <span id="m-role" class="text-[10px] font-bold text-sky-500 uppercase tracking-wider bg-sky-50 px-2.5 py-0.5 rounded-full inline-block mb-4">Soha</span>
+            
+            <div class="border-t border-b border-gray-100 py-3 my-4 space-y-2 text-left px-2">
+                <div class="flex justify-between text-[11px]"><span class="text-gray-400 font-medium" id="m-lbl-exp">Tajriba:</span> <span id="m-exp" class="font-bold text-gray-800">5 yil</span></div>
+                <div class="flex justify-between text-[11px]"><span class="text-gray-400 font-medium" id="m-lbl-price">Konsultatsiya:</span> <span id="m-price" class="font-bold text-emerald-600">Tekin</span></div>
+                <div class="flex justify-between text-[11px]"><span class="text-gray-400 font-medium" id="m-lbl-phone">Telefon:</span> <span id="m-phone" class="font-bold text-indigo-600 tracking-wide">+998 90 123-4567</span></div>
+            </div>
+            <a id="m-call-btn" href="#" class="w-full bg-[#1E2937] text-white py-2.5 rounded-xl text-[12px] font-bold hover:bg-black transition block text-center">Qo'ng'iroq Qilish</a>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = 'uz';
+
+        const localizationData = {
+            uz: {
+                badge: "20+ Yangi Yo'l Xaritalari Qo'shildi",
+                title: "IT Sohasi Aniq Reja Bilan O'rganing",
+                desc: "Chalg'imasdan, professional mentorlar tomonidan saralangan tekin darsliklar va bosqichma-bosqich yo'l xaritalari.",
+                btn: "Yo'l Xaritalarini Ko'rish",
+                sect: "Popular Learning Paths",
+                mentor: "Mentorlar Bilan Bog'laning",
+                p1t: "Frontend Dasturchi", p1d: "Interaktiv veb-saytlar va foydalanuvchi interfeyslari.",
+                p2t: "Backend Dasturchi", p2d: "Tizimlar arxitekturasi va ma'lumotlar bazasi.",
+                p3t: "UI/UX Dizayner", p3d: "Foydalanuvchi tajribasi va vizual dizayn.",
+                p4t: "Mobile Dasturchi", p4d: "iOS va Android ilovalarini yaratish.",
+                stepCount: "bosqich", viewBtn: "Ko'rish",
+                qTitle: "Bu nima va nimaga kerak?", sTitle: "O'rganish Bosqichlari",
+                closeBtnText: "Tushunarli", mExp: "Tajriba:", mPrice: "Konsultatsiya:", mPhone: "Telefon:", mCall: "Qo'ng'iroq Qilish"
+            },
+            ru: {
+                badge: "Добавлено 20+ новых карт",
+                title: "Изучайте IT по четкому плану",
+                desc: "Бесплатные учебники и пошаговые дорожные карты, отобранные профессиональными менторами.",
+                btn: "Посмотреть дорожные карты",
+                sect: "Популярные направления",
+                mentor: "Свяжитесь с менторами",
+                p1t: "Frontend Разработчик", p1d: "Интерактивные веб-сайты и интерфейсы.",
+                p2t: "Backend Разработчик", p2d: "Архитектура систем и базы данных.",
+                p3t: "UI/UX Дизайнер", p3d: "Пользовательский опыт и визуальный дизайн.",
+                p4t: "Mobile Разработчик", p4d: "Создание приложений для iOS и Android.",
+                stepCount: "этапов", viewBtn: "Смотреть",
+                qTitle: "Что это и зачем нужно?", sTitle: "Этапы Обучения",
+                closeBtnText: "Понятно", mExp: "Опыт:", mPrice: "Консультация:", mPhone: "Телефон:", mCall: "Позвонить"
+            },
+            en: {
+                badge: "20+ New Roadmaps Added",
+                title: "Learn IT with a Clear Plan",
+                desc: "Free tutorials and step-by-step roadmaps curated by professional mentors without getting distracted.",
+                btn: "View Roadmaps",
+                sect: "Popular Learning Paths",
+                mentor: "Connect with Mentors",
+                p1t: "Frontend Developer", p1d: "Interactive websites and user interfaces.",
+                p2t: "Backend Developer", p2d: "System architecture and databases.",
+                p3t: "UI/UX Designer", p3d: "User experience and visual design.",
+                p4t: "Mobile Developer", p4d: "Creating iOS and Android applications.",
+                stepCount: "steps", viewBtn: "View",
+                qTitle: "What is it and why is it needed?", sTitle: "Learning Steps",
+                closeBtnText: "Understood", mExp: "Experience:", mPrice: "Consultation:", mPhone: "Phone:", mCall: "Call Now"
+            }
+        };
+
+        // KATEGORIYALAR MA'LUMOTI
+        const roadmapContent = {
+            frontend: {
+                color: 'bg-sky-500',
+                uz: { title: "Frontend Dasturlash", desc: "Frontend — bu veb-saytning foydalanuvchi ko'radigan va u bilan muloqot qiladigan qismi. Chiroyli interfeys va silliq animatsiyalar yaratish uchun kerak.", steps: ["HTML & CSS", "Tailwind CSS", "JavaScript Basics", "Git & GitHub", "React JS"] },
+                ru: { title: "Frontend Разработка", desc: "Frontend — это визуальная часть сайта, с которой взаимодействует пользователь. Нужен для создания красивых и адаптивных веб-страниц.", steps: ["HTML & CSS", "Tailwind CSS", "JavaScript", "Git & GitHub", "React JS"] },
+                en: { title: "Frontend Development", desc: "Frontend is the visible part of a website that users interact with. Essential for building intuitive and stunning interfaces.", steps: ["HTML & CSS", "Tailwind CSS", "JavaScript", "Git & GitHub", "React JS"] }
+            },
+            backend: {
+                color: 'bg-emerald-500',
+                uz: { title: "Backend Dasturlash", desc: "Backend — bu dasturlarning ichki 'miya' qismi. Ma'lumotlarni qayta ishlash, server xavfsizligi va logikani ta'minlash uchun xizmat qiladi.", steps: ["Python / Node.js", "PostgreSQL / MongoDB", "REST API Development", "JWT Authentication", "Docker & Deployment"] },
+                ru: { title: "Backend Разработка", desc: "Backend — это серверная часть приложения. Отвечает за хранение данных, безопасность и логику работы сайта.", steps: ["Python / Node.js", "PostgreSQL", "REST API", "Авторизация JWT", "Docker"] },
+                en: { title: "Backend Development", desc: "Backend handles the background logic and data of the platform. Crucial for security, performance, and API systems.", steps: ["Python / Node.js", "PostgreSQL", "REST API", "JWT Auth", "Docker"] }
+            },
+            uiux: {
+                color: 'bg-purple-500',
+                uz: { title: "UI/UX Dizayn", desc: "Foydalanuvchilarga sayt va ilovalarni qulay va chiroyli holatda taqdim etish dizayni. Kod yozishdan oldin mahsulot arxitekturasini chizishda qo'llaniladi.", steps: ["Figma Essentials", "User Research", "Wireframing & UX", "Visual UI Design", "Interactive Prototyping"] },
+                ru: { title: "UI/UX Дизайн", desc: "Проектирование удобных и красивых интерфейсов. Помогает создать логику взаимодействия пользователя с продуктом до написания кода.", steps: ["Figma", "UX Исследования", "Вайрфреймы", "UI Визуал", "Прототипы"] },
+                en: { title: "UI/UX Design", desc: "The practice of designing clear and aesthetically pleasing digital interfaces. Ensures products are user-friendly before developer coding.", steps: ["Figma Basics", "User Research", "Wireframing", "UI Styling", "Prototyping"] }
+            },
+            mobile: {
+                color: 'bg-amber-500',
+                uz: { title: "Mobile Dasturlash", desc: "Smartfonlar (iOS va Android) uchun mukammal ilovalar yaratish sohasi. Hozirgi zamonda har qanday zamonaviy tizimga mobil ilova shart.", steps: ["Dart / Swift tili", "Flutter / React Native", "State Management", "Device API (Camera, GPS)", "App Store / Play Market"] },
+                ru: { title: "Mobile Разработка", desc: "Создание мобильных приложений для смартфонов. Незаменимо для любого бизнеса для удержания мобильной аудитории.", steps: ["Dart / Swift", "Flutter", "State Management", "Device API", "Публикация"] },
+                en: { title: "Mobile Development", desc: "Building native or cross-platform mobile apps. Vital for capturing the fast-growing global mobile-first consumer base.", steps: ["Dart / Swift", "Flutter", "State Management", "Device API", "App Publishing"] }
+            }
+        };
+
+        // TUGMALAR TUSHUNTIRISHI (MODAL INTERACTIVE DATA)
+        const featureExplanation = {
+            home: { icon: "🏠", uz: { title: "Home (Bosh Sahifa)", desc: "Bu tugma foydalanuvchini platformaning eng yuqori qismiga, umumiy ma'lumotlar sektoriga qaytarishga xizmat qiladi." }, ru: { title: "Главная страница", desc: "Эта кнопка возвращает пользователя в самое начало страницы к главному сектору." }, en: { title: "Home Page", desc: "This button navigates users back to the top hero section of the landing page." } },
+            roadmaps_nav: { icon: "🗺️", uz: { title: "Roadmaps Bo'limi", desc: "Yo'nalishlar xaritasiga silliq olib tushadi. Foydalanuvchilar qaysi sohani tanlashni shu yerda hal qilishadi." }, ru: { title: "Раздел дорожных карт", desc: "Плавно прокручивает страницу к разделу доступных обучающих направлений." }, en: { title: "Roadmaps Section", desc: "Scrolls directly to the structured learning paths available on the site." } },
+            mentors_nav: { icon: "👨‍🏫", uz: { title: "Mentors (Mentorlar)", desc: "Platformadagi tajribali mutaxassislar ro'yxatiga o'tkazadi va ular bilan to'g'ridan-to'g'ri bog'lanish imkonini beradi." }, ru: { title: "Раздел Менторов", desc: "Переносит пользователя к списку кураторов для быстрой связи с ними." }, en: { title: "Mentors Section", desc: "Takes users directly to the certified expert team for guidance." } },
+            blog: { icon: "✍️", uz: { title: "EduPath Blogi", desc: "IT olamidagi eng so'nggi yangiliklar, foydali maqolalar va tavsiyalar joylanadigan sahifaga yo'naltiradi." }, ru: { title: "Блог платформы", desc: "Раздел со статьями, советами и последними новостями из мира IT технологий." }, en: { title: "EduPath Blog", desc: "A section featuring industry articles, tech trends, and programming tutorials." } },
+            about: { icon: "ℹ️", uz: { title: "Biz Haqimizda", desc: "EduPath loyihasining maqsadi, jamoasi va missiyasi haqidagi ma'lumotlar oynasini ochadi." }, ru: { title: "О нас", desc: "Информация о миссии проекта EduPath, его создателях и целях." }, en: { title: "About Us", desc: "Opens insights about EduPath's mission, standard vision, and core team." } },
+            login: { icon: "🔑", uz: { title: "Tizimga Kirish (Log In)", desc: "Mavjud o'quvchilar o'zlarining shaxsiy kabinetlariga (dashboard) kirib, o'rganishni davom ettirishlari uchun kirish oynasini ochadi." }, ru: { title: "Вход в аккаунт", desc: "Форма для авторизации зарегистрированных студентов для доступа в личный кабинет." }, en: { title: "Student Log In", desc: "Opens the secure authentication terminal for existing students to access their dashboards." } },
+            register: { icon: "🚀", uz: { title: "Tekin Ro'yxatdan O'tish", desc: "Yangi foydalanuvchilar uchun mutlaqo tekin akkaunt yaratish va yo'l xaritalarini saqlab borish imkonini beruvchi shakl." }, ru: { title: "Бесплатная регистрация", desc: "Создание нового профиля для сохранения прогресса обучения совершенно бесплатно." }, en: { title: "Get Started Free", desc: "Launches the free account registration pipeline to track interactive roadmap learning progress." } },
+            hero_action: { icon: "⚡", uz: { title: "Yo'l xaritalarini faollashtirish", desc: "Ushbu markaziy tugma barcha dasturlash yo'nalishlarini qidirish filtrlarini yoqadi va foydalanuvchini pastdagi kartalarga yo'naltiradi." }, ru: { title: "Активация карт", desc: "Эта главная кнопка открывает полный каталог направлений обучения ниже." }, en: { title: "Explore All Roadmaps", desc: "The main call-to-action button driving users directly into our learning catalogs below." } }
+        };
+
+        // MENTORLAR MA'LUMOTLARI BAZASI
+        const mentorsData = {
+            m1: { img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80", phone: "+998 93 501-4422", uz: { name: "Alissa M.", role: "Senior UI/UX Designer", exp: "6 yil", price: "Tekin (1-suhbat)" }, ru: { name: "Алисса М.", role: "Senior UI/UX Дизайнер", exp: "6 лет", price: "Бесплатно" }, en: { name: "Alissa M.", role: "Senior UI/UX Designer", exp: "6 years", price: "Free (1st Session)" } },
+            m2: { img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80", phone: "+998 90 321-8899", uz: { name: "Anvar S.", role: "Lead Python Developer", exp: "7 yil", price: "40,000 UZS / soat" }, ru: { name: "Анвар С.", role: "Lead Python Разработчик", exp: "7 лет", price: "40,000 UZS / час" }, en: { name: "Anvar S.", role: "Lead Python Developer", exp: "7 years", price: "40,000 UZS / hr" } },
+            m3: { img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80", phone: "+998 99 885-1122", uz: { name: "Riaz S.", role: "Frontend Engineer (React)", exp: "5 yil", price: "Tekin" }, ru: { name: "Риаз С.", role: "Frontend Инженер", exp: "5 лет", price: "Бесплатно" }, en: { name: "Riaz S.", role: "Frontend Engineer", exp: "5 years", price: "Free" } },
+            m4: { img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80", phone: "+998 97 440-5566", uz: { name: "Elena K.", role: "Mobile Architect (Flutter)", exp: "8 yil", price: "60,000 UZS / soat" }, ru: { name: "Елена К.", role: "Mobile Архитектор", exp: "8 лет", price: "60,000 UZS / час" }, en: { name: "Elena K.", role: "Mobile Architect", exp: "8 years", price: "60,000 UZS / hr" } },
+            m5: { img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=150&q=80", phone: "+998 91 223-7744", uz: { name: "Jasur B.", role: "DevOps Specialist", exp: "4 yil", price: "Tekin (Jamoaviy)" }, ru: { name: "Жасур Б.", role: "DevOps Специалист", exp: "4 года", price: "Бесплатно" }, en: { name: "Jasur B.", role: "DevOps Specialist", exp: "4 years", price: "Free Group" } },
+            m6: { img: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80", phone: "+998 95 190-3344", uz: { name: "Malika O.", role: "Product Manager", exp: "5 yil", price: "50,000 UZS / soat" }, ru: { name: "Малика О.", role: "Product Менеджер", exp: "5 лет", price: "50,000 UZS / час" }, en: { name: "Malika O.", role: "Product Manager", exp: "5 years", price: "50,000 UZS / hr" } }
+        };
+
+        // TIL ALMASHTIRGICH LOGIKASI
+        const dropdown = document.getElementById('langMenuSwitch');
+        dropdown.addEventListener('change', (event) => {
+            currentLang = event.target.value;
+            const current = localizationData[currentLang];
+            
+            document.getElementById('lb-badge').innerText = current.badge;
+            document.getElementById('lb-title').innerText = current.title;
+            document.getElementById('lb-desc').innerText = current.desc;
+            document.getElementById('lb-btn').innerText = current.btn;
+            document.getElementById('lb-sect').innerText = current.sect;
+            document.getElementById('lb-mentor').innerText = current.mentor;
+            
+            document.getElementById('lbl-p1-t').innerText = current.p1t;
+            document.getElementById('lbl-p1-d').innerText = current.p1d;
+            document.getElementById('lbl-p2-t').innerText = current.p2t;
+            document.getElementById('lbl-p2-d').innerText = current.p2d;
+            document.getElementById('lbl-p3-t').innerText = current.p3t;
+            document.getElementById('lbl-p3-d').innerText = current.p3d;
+            document.getElementById('lbl-p4-t').innerText = current.p4t;
+            document.getElementById('lbl-p4-d').innerText = current.p4d;
+
+            document.getElementById('lbl-step1').innerText = `5 ${current.stepCount}`;
+            document.getElementById('lbl-step2').innerText = `5 ${current.stepCount}`;
+            document.getElementById('lbl-step3').innerText = `4 ${current.stepCount}`;
+            document.getElementById('lbl-step4').innerText = `4 ${current.stepCount}`;
+
+            document.getElementById('nav-home').innerText = currentLang === 'uz' ? 'Home' : currentLang === 'ru' ? 'Главная' : 'Home';
+            document.getElementById('nav-roadmaps').innerText = currentLang === 'uz' ? 'Roadmaps' : currentLang === 'ru' ? 'Дорожные карты' : 'Roadmaps';
+            document.getElementById('nav-mentors').innerText = currentLang === 'uz' ? 'Mentors' : currentLang === 'ru' ? 'Менторы' : 'Mentors';
+            document.getElementById('nav-blog').innerText = currentLang === 'uz' ? 'Blog' : currentLang === 'ru' ? 'Блог' : 'Blog';
+            document.getElementById('nav-about').innerText = currentLang === 'uz' ? 'About' : currentLang === 'ru' ? 'О нас' : 'About';
+            document.getElementById('btn-login').innerText = currentLang === 'uz' ? 'Log In' : currentLang === 'ru' ? 'Войти' : 'Log In';
+            document.getElementById('btn-free').innerText = currentLang === 'uz' ? 'Get Started Free' : currentLang === 'ru' ? 'Регистрация' : 'Get Started Free';
+            
+            document.querySelectorAll('[data-key="start-btn"]').forEach(button => {
+                button.innerText = current.viewBtn;
+            });
+        });
+
+        // MODALLARNI OCHISH VA YOPISH
+        function openRoadmapModal(sohaKey) {
+            const modal = document.getElementById('roadmapModal');
+            const data = roadmapContent[sohaKey];
+            const localizedDataObj = data[currentLang];
+            const genericLabels = localizationData[currentLang];
+
+            document.getElementById('modalHeaderBg').className = `px-6 py-5 text-white flex items-center justify-between ${data.color}`;
+            document.getElementById('modalTitle').innerText = localizedDataObj.title;
+            document.getElementById('modalDescription').innerText = localizedDataObj.desc;
+            document.getElementById('modalQuestionTitle').innerText = genericLabels.qTitle;
+            document.getElementById('modalStepsTitle').innerText = genericLabels.sTitle;
+
+            const container = document.getElementById('modalStepsContainer');
+            container.innerHTML = '';
+            localizedDataObj.steps.forEach((stepText, index) => {
+                const stepElement = document.createElement('div');
+                stepElement.className = 'flex items-start gap-3 relative z-10';
+                stepElement.innerHTML = `
+                    <div class="w-6 h-6 rounded-full ${data.color} text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5 shadow-sm">${index + 1}</div>
+                    <span class="text-gray-700 text-[12px] font-semibold mt-0.5 leading-tight">${stepText}</span>
+                `;
+                container.appendChild(stepElement);
+            });
+            modal.classList.add('modal-active');
+        }
+
+        function openFeatureModal(featureKey) {
+            const modal = document.getElementById('featureModal');
+            const data = featureExplanation[featureKey];
+            
+            document.getElementById('featureIcon').innerText = data.icon;
+            document.getElementById('featureTitle').innerText = data[currentLang].title;
+            document.getElementById('featureDesc').innerText = data[currentLang].desc;
+            modal.querySelector('button').innerText = localizationData[currentLang].closeBtnText;
+            
+            modal.classList.add('modal-active');
+        }
+
+        function openMentorModal(mKey) {
+            const modal = document.getElementById('mentorModal');
+            const m = mentorsData[mKey];
+            const currentLabels = localizationData[currentLang];
+
+            document.getElementById('m-img').src = m.img;
+            document.getElementById('m-name').innerText = m[currentLang].name;
+            document.getElementById('m-role').innerText = m[currentLang].role;
+            document.getElementById('m-exp').innerText = m[currentLang].exp;
+            document.getElementById('m-price').innerText = m[currentLang].price;
+            document.getElementById('m-phone').innerText = m.phone;
+            document.getElementById('m-call-btn').href = `tel:${m.phone.replace(/\s+/g, '')}`;
+            document.getElementById('m-call-btn').innerText = currentLabels.mCall;
+
+            document.getElementById('m-lbl-exp').innerText = currentLabels.mExp;
+            document.getElementById('m-lbl-price').innerText = currentLabels.mPrice;
+            document.getElementById('m-lbl-phone').innerText = currentLabels.mPhone;
+
+            modal.classList.add('modal-active');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('modal-active');
+        }
+
+        // Fon bosilganda yopish
+        window.onclick = function(event) {
+            if (event.target.classList.contains('fixed')) {
+                event.target.classList.remove('modal-active');
+            }
+        }
+    </script>
+</body>
+</html>
